@@ -1,0 +1,528 @@
+/* box model pour que les tailles soit plus simple a calcule */
+
+*, *::before, *::after {
+box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+font-family: "Nunito Sans", system-ui, sans-serif;
+    font-size: 1rem;
+    line-height: 1.6;
+color: #1d2a22;
+    background-color: #eef2ec;
+}
+
+h1, h2 {
+font-family: "Bricolage Grotesque", system-ui, sans-serif;
+    font-weight: 800;
+color: #1f3d2e;
+    margin-top: 0;
+    margin-bottom: 1rem;
+}
+
+
+h1 {
+    font-size: clamp(2.125rem, 1.7rem + 2vw, 3.375rem);
+}
+
+h2 {
+font-size: clamp(1.75rem, 1.5rem + 1vw, 2.25rem);
+}
+
+
+/* le h1 est sur fond vert fonce dans le hero donc blanc et pas vert comme les autres titres */
+
+
+.hero h1 {
+    color: #ffffff;
+}
+
+p {
+margin-top: 0;
+    margin-bottom: 1rem;
+}
+
+a {
+    color: #2f5d46;
+}
+
+a:hover {
+color: #1f3d2e;
+}
+
+/* conteneur --> centre le contenu et evite que ca touche les bords */
+
+/* Et en mobile toute la largeur avec 1rem de marge, le 70rem vient avec le  media query plus bas */
+
+
+.conteneur {
+    width: 100%;
+margin: 0 auto;
+    padding: 0 1rem;
+}
+
+.conteneur--etroit {
+max-width: 45rem;
+}
+
+
+
+/* lien d'evitmznt cache hors ecran sauf si on arrive dessus au clavier */
+
+
+.lien-evitement {
+    position: absolute;
+top: -40px;
+    left: 0;
+    background-color: #ffffff;
+color: #1f3d2e;
+    padding: 0.5rem 1rem;
+}
+
+.lien-evitement:focus {
+    top: 0;
+}
+
+
+/*logo du header*/
+
+.logo {
+    font-family: "Bricolage Grotesque", system-ui, sans-serif;
+font-weight: 800;
+    color: #1f3d2e;
+    font-size: 1.25rem;
+}
+
+
+
+/* header --> fond blanc */
+
+header {
+background-color: #ffffff;
+}
+
+.entete__barre {
+    display: flex;
+flex-direction: column;
+    gap: 1rem;
+    padding: 1rem 0;
+}
+
+
+/* le menu --> en mobile une grille de 2 colonnes de boutons */
+.menu {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.5rem;
+list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.menu a {
+    display: block;
+    text-align: center;
+    text-decoration: none;
+font-weight: 600;
+    color: #1d2a22;
+    border: 1px solid #cfd9cf;
+    border-radius: 0.5rem;
+    padding: 0.5rem;
+}
+
+.menu a[aria-current="page"] {
+color: #1f3d2e;
+    font-weight: 700;
+    background-color: #dfe9e0;
+    border-color: #dfe9e0;
+}
+
+
+
+/* hero fond vert fonce */
+
+
+.hero {
+    background-color: #1f3d2e;
+color: #ffffff;
+}
+
+/* en mobile pas de grille --> texte au dessus et image dessous */
+
+.hero__texte {
+    padding: 2.5rem 1rem;
+}
+
+.hero__surtitre {
+    color: #f0c766;
+}
+
+.hero__intro {
+    color: #dfe9e0;
+}
+
+
+/* les boutons sont empilés en mobile */
+
+
+.boutons {
+display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.bouton {
+display: inline-block;
+    padding: 0.75rem 1.5rem;
+    border-radius: 999px;
+font-weight: 700;
+    text-decoration: none;
+    text-align: center;
+}
+
+.bouton--principal {
+background-color: #e0a82e;
+    color: #1f3d2e;
+}
+
+.bouton--secondaire {
+    background-color: transparent;
+border: 2px solid #ffffff;
+    color: #ffffff;
+}
+
+.bouton--secondaire:hoverr {
+    background-color: #ffffff;
+    color: #1f3d2e;
+}
+
+
+/* histoire --> fond vert très clair */
+
+
+.histoire {
+    background-color: #eef2ec;
+    padding: 2.5rem 0;
+}
+
+
+/* en mobile pas de grille non plus les horaires suivent naturellement apres le texte */
+/* la carte horaires --> fond blanc */
+
+
+.horaires {
+background-color: #ffffff;
+    border: 1px solid #cfd9cf;
+    border-radius: 1rem;
+padding: 1.5rem;
+}
+
+.liste-horaires {
+    list-style: none;
+margin: 0;
+    padding: 0;
+}
+
+.liste-horaires li {
+display: flex;
+    justify-content: space-between;
+}
+
+
+/* section la carte avec fond blanc */
+
+.carte {
+background-color: #ffffff;
+    padding: 2.5rem 0;
+}
+
+table {
+    border-collapse: collapse;
+width: 100%;
+}
+
+caption {
+color: #4d5f53;
+    margin-bottom: 0.5rem;
+    text-align: left;
+}
+
+th, td {
+    border: 1px solid #cfd9cf;
+padding: 0.5rem 0.75rem;
+}
+
+thead th {
+    background-color: #dfe9e0;
+}
+
+
+
+/* le prix a droite --> on cible juste la derniere colonne */
+
+
+.carte td:last-child,
+.carte th:last-child {
+text-align: right;
+}
+
+
+/* en mobile la colonne categorie prend trop de place alors on la cache */
+
+.col-categorie {
+display: none;
+}
+
+
+/* galerie --> fond vert tres claire, 2 colonnes en mobile */
+.galerie {
+    background-color: #eef2ec;
+    padding: 2.5rem 0;
+}
+
+.galerie__grille {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem;
+list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+
+/* reservation -->fond blanc */
+.reservation {
+    background-color: #ffffff;
+    padding: 2.5rem 0;
+}
+
+.reservation__formulaire {
+display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+
+/* date et personnes empiles en mobile (cote a cote des 40em plus bas) */
+
+
+.champs-ligne {
+    display: flex;
+flex-direction: column;
+    gap: 1rem;
+}
+
+.champs-ligne .champ {
+    flex: 1;
+}
+
+label {
+display: block;
+    font-weight: 700;
+    margin-bottom: 0.25rem;
+}
+
+.reservation__formulaire input,
+.reservation__formulaire select,
+.reservation__formulaire textarea {
+    font-family: inherit;
+border: 1px solid #7d9283;
+    border-radius: 0.5rem;
+    padding: 0.5rem;
+    width: 100%;
+}
+
+button[type="submit"] {
+background-color: #2f5d46;
+    color: #ffffff;
+    font-weight: 700;
+border: none;
+    border-radius: 999px;
+    padding: 0.75rem 1.5rem;
+    width: 100%;
+}
+
+
+/*pied de page fond vert tres fonce */
+.pied {
+    background-color: #1f3d2e;
+color: #b9c8bb;
+}
+
+.pied h2 {
+    color: #f0c766;
+}
+
+.pied a {
+color: #f0c766;
+}
+
+.pied__nom {
+    color: #ffffff;
+font-weight: 800;
+    letterspacing: 0.02em;
+}
+
+.pied__haut {
+display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+    gap: 2rem;
+    padding-top: 3rem;
+    padding-bottom: 2rem;
+}
+
+.pied__bas {
+    display: flex;
+    justify-content: space-between;
+align-items: center;
+    border-top: 1px solid #35604a;
+    padding-top: 1.5rem;
+    padding-bottom: 2rem;
+}
+
+.pied__bas p:last-child {
+display: flex;
+    gap: 1rem;
+}
+
+
+/* page de mentions legales donc un peu d'espace vertical */
+.page-texte {
+    padding: 2.5rem 0;
+}
+
+
+/* les images un peu arrondies partout */
+
+/* max-width + height auto = l'image garde ses proportions en se redimensionant */
+
+
+img {
+    border-radius: 0.625rem;
+max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+
+/* l'image hero fait 15rem de haut en mobile*/
+
+
+.hero__iamge {
+    width: 100%;
+    height: 15rem;
+object-fit: cover;
+}
+
+
+
+@media (min-width: 40em) {
+
+    .champs-ligne {
+    flex-direction: row;
+    }
+
+}
+
+@media (min-width: 48em) {
+
+    .conteneur {
+        max-width: 70rem;
+    padding: 0 2rem;
+    }
+
+    .entete__barre {
+    flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+    height: 5rem;
+        padding: 0;
+    gap: 0;
+    }
+
+    .menu {
+        display: flex;
+        gap: 0.25rem;
+    }
+
+    .menu a {
+    display: inline;
+        text-align: left;
+        border: none;
+        border-radius: 0;
+    padding: 0 0 0.25rem;
+    }
+
+    .menu a[aria-current="page"] {
+    background-color: transparent;
+        border-bottom: 3px solid #e0a82e;
+    color: #e0a82e;
+    }
+
+    .hero__grille {
+        display: grid;
+        grid-template-columns: 7fr 6fr;
+    align-items: stretch;
+    }
+
+    .hero__texte {
+    padding: 5.5rem 4rem;
+    }
+
+    .boutons {
+    flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .histoire {
+        padding: 5rem 0;
+    }
+
+    .histoire__grille {
+    display: grid;
+        grid-template-columns: 3fr 2fr;
+        gap: 3.5rem;
+    align-items: start;
+    }
+
+    .carte {
+    padding: 5rem 0;
+    }
+
+    .col-categorie {
+        display: table-cell;
+    }
+
+    .galerie {
+        padding: 5rem 0;
+    }
+
+    .galerie__grille {
+    grid-template-columns: repeat(3, 1fr);
+        gap: 1rem;
+    }
+
+    .reservation {
+        padding: 5rem 0;
+    }
+
+    button[type="submit"] {
+    width: auto;
+        align-self: flex-start;
+    }
+
+    .pied__haut {
+        gap: 3rem;
+    }
+
+    .page-texte {
+    padding: 5rem 0;
+    }
+
+    .hero__iamge {
+        height: 100%;
+    min-height: 27.5rem;
+    }
+
+}
